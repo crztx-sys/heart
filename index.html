@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Лесечки</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 28px; padding: 24px; overflow-x: hidden;
+    background: #0a0410; color: #fff; text-align: center;
+    font-family: 'Rubik', sans-serif;
+  }
+  .heart {
+    position: relative; width: min(85vw, 360px, 55vh); aspect-ratio: 1;
+    animation: beat 1.3s ease-in-out infinite;
+  }
+  .heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .base { fill: #ff2d6f; filter: drop-shadow(0 0 22px #ff2d6f); }
+  .cyan { fill: #00f0ff; animation: slice 2.4s steps(1) infinite; }
+  .purple { fill: #a100ff; animation: slice 2.4s steps(1) infinite reverse; }
+  .name {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: min(12vw, 52px, 8vh);
+  }
+  .glitch { position: relative; text-shadow: 2px 0 #00f0ff, -2px 0 #a100ff; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+  }
+  .glitch::before { color: #00f0ff; text-shadow: none; animation: textslice 3s steps(1) infinite; }
+  .glitch::after  { color: #ff2df0; text-shadow: none; animation: textslice 3s steps(1) infinite reverse; }
+  .caption { max-width: 360px; font-size: 19px; line-height: 1.55; font-weight: 500; }
+  .caption .glitch { display: block; text-shadow: 1px 0 #00f0ff, -1px 0 #ff2df0; }
+
+  @keyframes beat {
+    0%, 40%, 100% { transform: scale(1); }
+    15% { transform: scale(1.07); }
+    28% { transform: scale(1.02); }
+  }
+  @keyframes slice {
+    0%, 40%, 85% { clip-path: inset(0 0 100% 0); transform: none; }
+    10% { clip-path: inset(18% 0 68% 0); transform: translateX(-16px); }
+    20% { clip-path: inset(60% 0 24% 0); transform: translateX(14px); }
+    30% { clip-path: inset(40% 0 48% 0); transform: translateX(-9px); }
+    70% { clip-path: inset(74% 0 10% 0); transform: translateX(12px); }
+    78% { clip-path: inset(10% 0 80% 0); transform: translateX(-12px); }
+  }
+  @keyframes textslice {
+    0%, 30%, 80% { clip-path: inset(0 0 100% 0); transform: none; }
+    8%  { clip-path: inset(10% 0 70% 0); transform: translateX(-4px); }
+    16% { clip-path: inset(55% 0 25% 0); transform: translateX(4px); }
+    24% { clip-path: inset(80% 0 3% 0);  transform: translateX(-3px); }
+    70% { clip-path: inset(35% 0 45% 0); transform: translateX(3px); }
+  }
+</style>
+</head>
+<body>
+  <div class="heart">
+    <svg class="base" viewBox="0 0 24 24"><path d="M12 21C-8 8 6-3 12 6c6-9 20 2 0 15z"/></svg>
+    <svg class="cyan" viewBox="0 0 24 24"><path d="M12 21C-8 8 6-3 12 6c6-9 20 2 0 15z"/></svg>
+    <svg class="purple" viewBox="0 0 24 24"><path d="M12 21C-8 8 6-3 12 6c6-9 20 2 0 15z"/></svg>
+    <div class="name"><span class="glitch" data-text="Лесечка">Лесечка</span></div>
+  </div>
+
+  <p class="caption">
+    <span class="glitch" data-text="я тебя очень сильно люблю, выздоравливай котенок! я всегда рядом и готов сделать все что смогу лишь бы помочь тебе &lt;3">я тебя очень сильно люблю, выздоравливай котенок! я всегда рядом и готов сделать все что смогу лишь бы помочь тебе &lt;3</span>
+  </p>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+</script>
+</body>
+</html>
